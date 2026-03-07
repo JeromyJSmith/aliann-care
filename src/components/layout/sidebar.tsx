@@ -14,9 +14,12 @@ import {
   Settings,
   Stethoscope,
   ChevronDown,
+  LogOut,
+  Shield,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useApp } from "@/lib/app-state";
+import { useAuth } from "@/lib/auth-context";
 import { NAV_ITEMS, APP_NAME } from "@/lib/constants";
 import { CaregiverSwitch } from "@/components/shared/caregiver-switch";
 
@@ -29,6 +32,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   CheckSquare,
   FileText,
   Settings,
+  Shield,
 };
 
 const MAIN_IDS = ["home", "client", "log"];
@@ -36,6 +40,7 @@ const MAIN_IDS = ["home", "client", "log"];
 export function Sidebar() {
   const pathname = usePathname();
   const { currentCaregiver, state } = useApp();
+  const { isAdmin, logout } = useAuth();
   const [switchOpen, setSwitchOpen] = useState(false);
 
   const mainItems = NAV_ITEMS.filter((item) => MAIN_IDS.includes(item.id));
@@ -152,40 +157,104 @@ export function Sidebar() {
           <ul className="space-y-0.5">
             {opsItems.map(renderNavItem)}
           </ul>
+
+          {isAdmin && (
+            <>
+              <div className="my-5" />
+              <div className="mb-3 flex items-center gap-2 px-3">
+                <span className="text-xs font-medium text-muted-foreground">Admin</span>
+                <div className="h-px flex-1 bg-border" />
+              </div>
+              <ul className="space-y-0.5">
+                <li>
+                  <Link
+                    href="/admin"
+                    className={cn(
+                      "touch-target flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-all duration-200",
+                      pathname === "/admin"
+                        ? "border-l-[3px] border-l-violet-500 bg-violet-50 pl-[9px] text-violet-700"
+                        : "border-l-[3px] border-l-transparent pl-[9px] text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+                    )}
+                  >
+                    <Shield className={cn(
+                      "h-5 w-5 transition-colors duration-200",
+                      pathname === "/admin" ? "text-violet-500" : "text-muted-foreground"
+                    )} />
+                    <span className="flex-1">Admin Panel</span>
+                  </Link>
+                </li>
+              </ul>
+            </>
+          )}
         </nav>
 
         {/* Footer: caregiver badge */}
         <div className="border-t border-border p-3">
+          {isAdmin ? (
+            <button
+              onClick={() => setSwitchOpen(true)}
+              className="touch-target flex w-full items-center gap-3 rounded-lg px-3 py-3 transition-all duration-200 hover:bg-muted/60"
+            >
+              <div className="relative">
+                <div
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white"
+                  style={{ backgroundColor: currentCaregiver.color }}
+                >
+                  {currentCaregiver.initials}
+                </div>
+                {state.shiftActive && (
+                  <span className="status-pulse absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
+                )}
+              </div>
+              <div className="flex-1 text-left">
+                <div className="text-sm font-medium text-foreground">
+                  {currentCaregiver.name}
+                </div>
+                <div className={cn(
+                  "truncate text-xs",
+                  state.shiftActive
+                    ? "font-medium text-emerald-600"
+                    : "text-muted-foreground"
+                )}>
+                  {state.shiftActive ? "On Duty" : currentCaregiver.role}
+                </div>
+              </div>
+              <ChevronDown className="h-4 w-4 text-muted-foreground" />
+            </button>
+          ) : (
+            <div className="flex w-full items-center gap-3 rounded-lg px-3 py-3">
+              <div className="relative">
+                <div
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white"
+                  style={{ backgroundColor: currentCaregiver.color }}
+                >
+                  {currentCaregiver.initials}
+                </div>
+                {state.shiftActive && (
+                  <span className="status-pulse absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
+                )}
+              </div>
+              <div className="flex-1 text-left">
+                <div className="text-sm font-medium text-foreground">
+                  {currentCaregiver.name}
+                </div>
+                <div className={cn(
+                  "truncate text-xs",
+                  state.shiftActive
+                    ? "font-medium text-emerald-600"
+                    : "text-muted-foreground"
+                )}>
+                  {state.shiftActive ? "On Duty" : currentCaregiver.role}
+                </div>
+              </div>
+            </div>
+          )}
           <button
-            onClick={() => setSwitchOpen(true)}
-            className="touch-target flex w-full items-center gap-3 rounded-lg px-3 py-3 transition-all duration-200 hover:bg-muted/60"
+            onClick={logout}
+            className="touch-target flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-red-50 hover:text-red-600"
           >
-            <div className="relative">
-              <div
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white"
-                style={{ backgroundColor: currentCaregiver.color }}
-              >
-                {currentCaregiver.initials}
-              </div>
-              {/* Green status dot when shift is active */}
-              {state.shiftActive && (
-                <span className="status-pulse absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
-              )}
-            </div>
-            <div className="flex-1 text-left">
-              <div className="text-sm font-medium text-foreground">
-                {currentCaregiver.name}
-              </div>
-              <div className={cn(
-                "truncate text-xs",
-                state.shiftActive
-                  ? "font-medium text-emerald-600"
-                  : "text-muted-foreground"
-              )}>
-                {state.shiftActive ? "On Duty" : currentCaregiver.role}
-              </div>
-            </div>
-            <ChevronDown className="h-4 w-4 text-muted-foreground" />
+            <LogOut className="h-5 w-5" />
+            <span>Sign Out</span>
           </button>
         </div>
       </aside>

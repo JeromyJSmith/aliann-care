@@ -184,6 +184,23 @@ export interface MedicationLog {
   logged_at: string;
 }
 
+export interface AuthUser {
+  id: string;
+  caregiver_id: string;
+  email: string;
+  password_hash?: string; // never sent to client
+  role: 'admin' | 'caregiver';
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Session {
+  id: string;
+  user_id: string;
+  expires_at: string;
+  created_at: string;
+}
+
 // App state for local-first architecture
 export interface AppState {
   caregivers: Caregiver[];

@@ -3,12 +3,14 @@
 import { useState } from "react";
 import { Stethoscope } from "lucide-react";
 import { useApp } from "@/lib/app-state";
+import { useAuth } from "@/lib/auth-context";
 import { APP_NAME } from "@/lib/constants";
 import { CaregiverSwitch } from "@/components/shared/caregiver-switch";
 import { cn } from "@/lib/utils";
 
 export function Header() {
   const { currentCaregiver, state } = useApp();
+  const { isAdmin } = useAuth();
   const [switchOpen, setSwitchOpen] = useState(false);
 
   return (
@@ -37,26 +39,44 @@ export function Header() {
             {state.shiftActive ? "On Duty" : "Off Duty"}
           </span>
 
-          <button
-            onClick={() => setSwitchOpen(true)}
-            className="press-scale touch-target relative flex items-center gap-2 rounded-full border border-border px-2 py-1.5 transition-all duration-200 hover:bg-muted hover:shadow-sm"
-          >
-            <div className="relative">
-              <div
-                className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold text-white"
-                style={{ backgroundColor: currentCaregiver.color }}
-              >
-                {currentCaregiver.initials}
+          {isAdmin ? (
+            <button
+              onClick={() => setSwitchOpen(true)}
+              className="press-scale touch-target relative flex items-center gap-2 rounded-full border border-border px-2 py-1.5 transition-all duration-200 hover:bg-muted hover:shadow-sm"
+            >
+              <div className="relative">
+                <div
+                  className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold text-white"
+                  style={{ backgroundColor: currentCaregiver.color }}
+                >
+                  {currentCaregiver.initials}
+                </div>
+                {state.shiftActive && (
+                  <span className="status-pulse absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
+                )}
               </div>
-              {/* Green status dot when shift is active */}
-              {state.shiftActive && (
-                <span className="status-pulse absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
-              )}
+              <span className="text-sm font-medium text-foreground">
+                {currentCaregiver.name.split(" ")[0]}
+              </span>
+            </button>
+          ) : (
+            <div className="relative flex items-center gap-2 rounded-full border border-border px-2 py-1.5">
+              <div className="relative">
+                <div
+                  className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold text-white"
+                  style={{ backgroundColor: currentCaregiver.color }}
+                >
+                  {currentCaregiver.initials}
+                </div>
+                {state.shiftActive && (
+                  <span className="status-pulse absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
+                )}
+              </div>
+              <span className="text-sm font-medium text-foreground">
+                {currentCaregiver.name.split(" ")[0]}
+              </span>
             </div>
-            <span className="text-sm font-medium text-foreground">
-              {currentCaregiver.name.split(" ")[0]}
-            </span>
-          </button>
+          )}
         </div>
       </header>
 

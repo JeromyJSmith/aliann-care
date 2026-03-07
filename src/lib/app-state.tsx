@@ -89,6 +89,11 @@ interface AppContextType {
   // Medication logs
   logMedication: (log: Omit<MedicationLog, "id">) => void;
 
+  // Caregivers
+  addCaregiver: (caregiver: Omit<Caregiver, "id" | "created_at">) => void;
+  updateCaregiver: (id: string, updates: Partial<Caregiver>) => void;
+  removeCaregiver: (id: string) => void;
+
   // Reset
   resetData: () => void;
 }
@@ -274,6 +279,22 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     update(s => ({ ...s, medicationLogs: [...s.medicationLogs, { ...log, id: uid() } as MedicationLog] }));
   }, [update]);
 
+  // Caregivers
+  const addCaregiver = useCallback((caregiver: Omit<Caregiver, "id" | "created_at">) => {
+    update(s => ({ ...s, caregivers: [...s.caregivers, { ...caregiver, id: uid() } as Caregiver] }));
+  }, [update]);
+
+  const updateCaregiver = useCallback((id: string, updates: Partial<Caregiver>) => {
+    update(s => ({
+      ...s,
+      caregivers: s.caregivers.map(c => c.id === id ? { ...c, ...updates } : c),
+    }));
+  }, [update]);
+
+  const removeCaregiver = useCallback((id: string) => {
+    update(s => ({ ...s, caregivers: s.caregivers.filter(c => c.id !== id) }));
+  }, [update]);
+
   // Reset
   const resetData = useCallback(() => {
     const fresh = getDefaultState();
@@ -310,6 +331,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         completeChecklistItem,
         getChecklistCompletion,
         logMedication,
+        addCaregiver,
+        updateCaregiver,
+        removeCaregiver,
         resetData,
       }}
     >

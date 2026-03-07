@@ -29,9 +29,13 @@ import {
   Clock,
   Droplets,
   Eye,
+  Users,
+  LogOut,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/lib/auth-context";
+import Link from "next/link";
 
 function SettingsRow({
   icon: Icon,
@@ -273,6 +277,7 @@ function DementiaTipsDialog() {
 
 export default function SettingsPage() {
   const { state, resetData } = useApp();
+  const { isAdmin, logout } = useAuth();
 
   const handleExport = useCallback(() => {
     const json = JSON.stringify(state, null, 2);
@@ -340,6 +345,29 @@ export default function SettingsPage() {
           </div>
         </div>
 
+        {/* Administration (admin only) */}
+        {isAdmin && (
+          <div className="space-y-1">
+            <h2 className="px-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Administration
+            </h2>
+            <div className="rounded-xl border bg-card">
+              <Link href="/admin" className="block">
+                <div className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-muted/50 transition-colors">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+                    <Users className="size-4" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium">Manage Team</p>
+                    <p className="text-xs text-muted-foreground">Add or remove caregiver logins</p>
+                  </div>
+                  <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+                </div>
+              </Link>
+            </div>
+          </div>
+        )}
+
         {/* Platform */}
         <div className="space-y-1">
           <h2 className="px-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -394,21 +422,42 @@ export default function SettingsPage() {
                 <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
               </div>
             </button>
+            {isAdmin && (
+              <>
+                <Separator />
+                <button
+                  type="button"
+                  className="w-full text-left"
+                  onClick={handleReset}
+                >
+                  <div className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-muted/50 transition-colors">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600">
+                      <RotateCcw className="size-4" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium">Reset Demo Data</p>
+                      <p className="text-xs text-muted-foreground">
+                        Restore default sample data
+                      </p>
+                    </div>
+                    <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+                  </div>
+                </button>
+              </>
+            )}
             <Separator />
             <button
               type="button"
               className="w-full text-left"
-              onClick={handleReset}
+              onClick={logout}
             >
-              <div className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-muted/50 transition-colors">
+              <div className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-red-50 transition-colors">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600">
-                  <RotateCcw className="size-4" />
+                  <LogOut className="size-4" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium">Reset Demo Data</p>
-                  <p className="text-xs text-muted-foreground">
-                    Restore default sample data
-                  </p>
+                  <p className="text-sm font-medium text-red-600">Sign Out</p>
+                  <p className="text-xs text-muted-foreground">End your session</p>
                 </div>
                 <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
               </div>

@@ -2,7 +2,8 @@ import Database from "better-sqlite3";
 import path from "path";
 import fs from "fs";
 
-const DB_DIR = path.join(process.cwd(), "data");
+// On Vercel, use /tmp (ephemeral but writable). Locally, use data/ (persistent).
+const DB_DIR = process.env.VERCEL ? "/tmp" : path.join(process.cwd(), "data");
 const DB_PATH = path.join(DB_DIR, "aliann-care.db");
 
 // Ensure data directory exists
@@ -205,6 +206,23 @@ function initSchema(db: Database.Database) {
       notes TEXT,
       logged_at TEXT DEFAULT (datetime('now'))
     );
+
+    CREATE TABLE IF NOT EXISTS auth_users (
+      id TEXT PRIMARY KEY,
+      caregiver_id TEXT NOT NULL REFERENCES caregivers(id),
+      email TEXT UNIQUE NOT NULL,
+      password_hash TEXT NOT NULL,
+      role TEXT NOT NULL DEFAULT 'caregiver' CHECK(role IN ('admin', 'caregiver')),
+      created_at TEXT DEFAULT (datetime('now')),
+      updated_at TEXT DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS sessions (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES auth_users(id) ON DELETE CASCADE,
+      expires_at TEXT NOT NULL,
+      created_at TEXT DEFAULT (datetime('now'))
+    );
   `);
 }
 
@@ -221,4 +239,86 @@ export function saveState(data: string): void {
   db.prepare(
     "INSERT OR REPLACE INTO app_state (id, data, updated_at) VALUES ('main', ?, datetime('now'))"
   ).run(data);
+}
+
+// Auth helpers
+export function createAuthUser(id: string, caregiverId: string, email: string, passwordHash: string, role: 'admin' | 'caregiver'): void {
+  const db = getDb();
+  db.prepare(
+    "INSERT INTO auth_users (id, caregiver_id, email, password_hash, role) VALUES (?, ?, ?, ?, ?)"
+  ).run(id, caregiverId, email, passwordHash, role);
+}
+
+export function getAuthUserByEmail(email: string): { id: string; caregiver_id: string; email: string; password_hash: string; role: string; created_at: string; updated_at: string } | undefined {
+  const db = getDb();
+  return db.prepare("SELECT * FROM auth_users WHERE email = ?").get(email) as any;
+}
+
+export function getAuthUserByCaregiverId(caregiverId: string): { id: string; caregiver_id: string; email: string; password_hash: string; role: string; created_at: string; updated_at: string } | undefined {
+  const db = getDb();
+  return db.prepare("SELECT * FROM auth_users WHERE caregiver_id = ?").get(caregiverId) as any;
+}
+
+export function getAuthUserById(id: string): { id: string; caregiver_id: string; email: string; password_hash: string; role: string; created_at: string; updated_at: string } | undefined {
+  const db = getDb();
+  return db.prepare("SELECT * FROM auth_users WHERE id = ?").get(id) as any;
+}
+
+export function getAllAuthUsers(): { id: string; caregiver_id: string; email: string; role: string; created_at: string; updated_at: string }[] {
+  const db = getDb();
+  return db.prepare("SELECT id, caregiver_id, email, role, created_at, updated_at FROM auth_users").all() as any[];
+}
+
+export function updateAuthUser(id: string, updates: { email?: string; password_hash?: string; role?: string }): void {
+  const db = getDb();
+  const sets: string[] = [];
+  const values: any[] = [];
+  if (updates.email) { sets.push("email = ?"); values.push(updates.email); }
+  if (updates.password_hash) { sets.push("password_hash = ?"); values.push(updates.password_hash); }
+  if (updates.role) { sets.push("role = ?"); values.push(updates.role); }
+  sets.push("updated_at = datetime('now')");
+  values.push(id);
+  db.prepare(`UPDATE auth_users SET ${sets.join(", ")} WHERE id = ?`).run(...values);
+}
+
+export function deleteAuthUser(id: string): void {
+  const db = getDb();
+  db.prepare("DELETE FROM auth_users WHERE id = ?").run(id);
+}
+
+export function countAuthUsers(): number {
+  const db = getDb();
+  const row = db.prepare("SELECT COUNT(*) as count FROM auth_users").get() as { count: number };
+  return row.count;
+}
+
+export function createSessionRow(id: string, userId: string, expiresAt: string): void {
+  const db = getDb();
+  db.prepare("INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)").run(id, userId, expiresAt);
+}
+
+export function getSessionRow(id: string): { id: string; user_id: string; expires_at: string; created_at: string } | undefined {
+  const db = getDb();
+  return db.prepare("SELECT * FROM sessions WHERE id = ?").get(id) as any;
+}
+
+export function deleteSessionRow(id: string): void {
+  const db = getDb();
+  db.prepare("DELETE FROM sessions WHERE id = ?").run(id);
+}
+
+export function deleteExpiredSessions(): void {
+  const db = getDb();
+  db.prepare("DELETE FROM sessions WHERE expires_at < datetime('now')").run();
+}
+
+export function getAuthSecret(): string | null {
+  const db = getDb();
+  const row = db.prepare("SELECT data FROM app_state WHERE id = 'auth_secret'").get() as { data: string } | undefined;
+  return row?.data ?? null;
+}
+
+export function setAuthSecret(secret: string): void {
+  const db = getDb();
+  db.prepare("INSERT OR REPLACE INTO app_state (id, data, updated_at) VALUES ('auth_secret', ?, datetime('now'))").run(secret);
 }
