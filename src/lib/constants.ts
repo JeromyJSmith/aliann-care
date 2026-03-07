@@ -72,15 +72,15 @@ export const DEFAULT_CAREGIVERS: Caregiver[] = [
   },
   {
     id: "caregiver2",
-    name: "Maria T.",
-    initials: "MT",
+    name: "Valita",
+    initials: "VL",
     color: "#7C3AED",
     role: "Primary Caregiver",
   },
   {
     id: "caregiver3",
-    name: "Sam J.",
-    initials: "SJ",
+    name: "Hannah",
+    initials: "HN",
     color: "#D97706",
     role: "Part-time Caregiver",
   },
@@ -224,7 +224,7 @@ export function getDefaultBPReadings(): BPReading[] {
       systolic: 158,
       diastolic: 94,
       pulse: 78,
-      caregiver_name: "Maria T.",
+      caregiver_name: "Valita",
       notes: "Taken before morning meds. Appeared slightly agitated.",
       status: getBPStatus(158, 94),
       recorded_at: formatRelativeDate(-1),
@@ -255,7 +255,7 @@ export function getDefaultBPReadings(): BPReading[] {
       systolic: 162,
       diastolic: 98,
       pulse: 84,
-      caregiver_name: "Sam J.",
+      caregiver_name: "Hannah",
       notes: "High BP. Called Dr. Vaughn nurse line. Advised monitor closely.",
       status: getBPStatus(162, 98),
       recorded_at: formatRelativeDate(-5),
@@ -265,7 +265,7 @@ export function getDefaultBPReadings(): BPReading[] {
       systolic: 122,
       diastolic: 78,
       pulse: 70,
-      caregiver_name: "Maria T.",
+      caregiver_name: "Valita",
       notes: "Routine morning check.",
       status: getBPStatus(122, 78),
       recorded_at: formatRelativeDate(-7),
@@ -305,7 +305,7 @@ export function getDefaultIncidents(): Incident[] {
     {
       id: "i3",
       incident_type: "Missed Medication",
-      caregiver_name: "Maria T.",
+      caregiver_name: "Valita",
       notes:
         "Connie refused evening Levodopa dose. Complained of nausea. Given 30 min later after small snack.",
       recorded_at: formatRelativeDate(-1),
@@ -317,7 +317,7 @@ export function getDefaultShiftNotes(): ShiftNote[] {
   return [
     {
       id: "sn1",
-      caregiver_name: "Maria T.",
+      caregiver_name: "Valita",
       notes:
         "Quiet evening. Connie watched TV, ate well. BP stable. Spirits medium — some confusion around 5pm about where she was. Reassured her. Meds given on time except Levodopa (logged).",
       recorded_at: formatRelativeDate(-1),
@@ -344,7 +344,7 @@ export const DEFAULT_SHIFTS: Shift[] = [
   {
     id: "s2",
     caregiver_id: "caregiver2",
-    caregiver_name: "Maria T.",
+    caregiver_name: "Valita",
     day_of_week: "Mon",
     start_time: "4:00 PM",
     end_time: "10:00 PM",
@@ -360,7 +360,7 @@ export const DEFAULT_SHIFTS: Shift[] = [
   {
     id: "s4",
     caregiver_id: "caregiver3",
-    caregiver_name: "Sam J.",
+    caregiver_name: "Hannah",
     day_of_week: "Tue",
     start_time: "4:00 PM",
     end_time: "10:00 PM",
@@ -368,7 +368,7 @@ export const DEFAULT_SHIFTS: Shift[] = [
   {
     id: "s5",
     caregiver_id: "caregiver2",
-    caregiver_name: "Maria T.",
+    caregiver_name: "Valita",
     day_of_week: "Wed",
     start_time: "8:00 AM",
     end_time: "4:00 PM",
@@ -384,7 +384,7 @@ export const DEFAULT_SHIFTS: Shift[] = [
   {
     id: "s7",
     caregiver_id: "caregiver3",
-    caregiver_name: "Sam J.",
+    caregiver_name: "Hannah",
     day_of_week: "Thu",
     start_time: "8:00 AM",
     end_time: "4:00 PM",
@@ -392,7 +392,7 @@ export const DEFAULT_SHIFTS: Shift[] = [
   {
     id: "s8",
     caregiver_id: "caregiver2",
-    caregiver_name: "Maria T.",
+    caregiver_name: "Valita",
     day_of_week: "Thu",
     start_time: "4:00 PM",
     end_time: "10:00 PM",
@@ -408,7 +408,7 @@ export const DEFAULT_SHIFTS: Shift[] = [
   {
     id: "s10",
     caregiver_id: "caregiver3",
-    caregiver_name: "Sam J.",
+    caregiver_name: "Hannah",
     day_of_week: "Fri",
     start_time: "4:00 PM",
     end_time: "10:00 PM",
@@ -416,7 +416,7 @@ export const DEFAULT_SHIFTS: Shift[] = [
   {
     id: "s11",
     caregiver_id: "caregiver2",
-    caregiver_name: "Maria T.",
+    caregiver_name: "Valita",
     day_of_week: "Sat",
     start_time: "9:00 AM",
     end_time: "5:00 PM",
