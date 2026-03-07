@@ -207,6 +207,23 @@
   animation: statusPulse 2s ease-in-out infinite;
 }
 
+/* Pink heart glow for active/on-duty */
+@keyframes heartGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px rgba(236, 72, 153, 0.6));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.9));
+    transform: scale(1.15);
+  }
+}
+
+.heart-active {
+  animation: heartGlow 2s ease-in-out infinite;
+  color: #EC4899;
+}
+
 /* Active press scale */
 .press-scale {
   transition: transform 0.15s ease;

@@ -1,10 +1,9 @@
 "use client";
 
-import { Users, Phone } from "lucide-react";
+import { Users, Phone, Heart } from "lucide-react";
 import { useApp } from "@/lib/app-state";
 import { CAREGIVER_COLORS } from "@/lib/constants";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { CaregiverAvatar } from "@/components/shared/caregiver-avatar";
 
 export function TeamRoster() {
@@ -31,22 +30,22 @@ export function TeamRoster() {
                 key={caregiver.id}
                 className="flex items-center gap-3 rounded-lg border border-border p-3 transition-colors hover:bg-muted/50"
               >
-                <CaregiverAvatar
-                  name={caregiver.name}
-                  initials={caregiver.initials}
-                  color={color}
-                />
+                <div className="relative">
+                  <CaregiverAvatar
+                    name={caregiver.name}
+                    initials={caregiver.initials}
+                    color={color}
+                  />
+                  {isOnDuty && (
+                    <Heart className="heart-active absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-4 w-4 fill-pink-500 text-pink-500" />
+                  )}
+                </div>
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-medium text-foreground truncate">
                       {caregiver.name}
                     </span>
-                    {isOnDuty && (
-                      <Badge className="bg-[#0F766E] text-white">
-                        On Duty
-                      </Badge>
-                    )}
                   </div>
                   <div className="text-xs text-muted-foreground truncate">
                     {caregiver.role}

@@ -16,6 +16,7 @@ import {
   ChevronDown,
   LogOut,
   Shield,
+  Heart,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useApp } from "@/lib/app-state";
@@ -203,20 +204,15 @@ export function Sidebar() {
                   {currentCaregiver.initials}
                 </div>
                 {state.shiftActive && (
-                  <span className="status-pulse absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
+                  <Heart className="heart-active absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-4 w-4 fill-pink-500 text-pink-500" />
                 )}
               </div>
               <div className="flex-1 text-left">
                 <div className="text-sm font-medium text-foreground">
                   {currentCaregiver.name}
                 </div>
-                <div className={cn(
-                  "truncate text-xs",
-                  state.shiftActive
-                    ? "font-medium text-emerald-600"
-                    : "text-muted-foreground"
-                )}>
-                  {state.shiftActive ? "On Duty" : currentCaregiver.role}
+                <div className="truncate text-xs text-muted-foreground">
+                  {currentCaregiver.role}
                 </div>
               </div>
               <ChevronDown className="h-4 w-4 text-muted-foreground" />
@@ -231,20 +227,15 @@ export function Sidebar() {
                   {currentCaregiver.initials}
                 </div>
                 {state.shiftActive && (
-                  <span className="status-pulse absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
+                  <Heart className="heart-active absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-4 w-4 fill-pink-500 text-pink-500" />
                 )}
               </div>
               <div className="flex-1 text-left">
                 <div className="text-sm font-medium text-foreground">
                   {currentCaregiver.name}
                 </div>
-                <div className={cn(
-                  "truncate text-xs",
-                  state.shiftActive
-                    ? "font-medium text-emerald-600"
-                    : "text-muted-foreground"
-                )}>
-                  {state.shiftActive ? "On Duty" : currentCaregiver.role}
+                <div className="truncate text-xs text-muted-foreground">
+                  {currentCaregiver.role}
                 </div>
               </div>
             </div>

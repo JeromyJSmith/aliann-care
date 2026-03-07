@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Stethoscope } from "lucide-react";
+import { Stethoscope, Heart } from "lucide-react";
 import { useApp } from "@/lib/app-state";
 import { useAuth } from "@/lib/auth-context";
 import { APP_NAME } from "@/lib/constants";
 import { CaregiverSwitch } from "@/components/shared/caregiver-switch";
-import { cn } from "@/lib/utils";
 
 export function Header() {
   const { currentCaregiver, state } = useApp();
@@ -26,19 +25,8 @@ export function Header() {
           </span>
         </div>
 
-        {/* Right side: shift status + caregiver badge */}
+        {/* Right side: caregiver badge with heart indicator */}
         <div className="flex items-center gap-2">
-          <span
-            className={cn(
-              "text-xs font-medium",
-              state.shiftActive
-                ? "text-emerald-600"
-                : "text-muted-foreground"
-            )}
-          >
-            {state.shiftActive ? "On Duty" : "Off Duty"}
-          </span>
-
           {isAdmin ? (
             <button
               onClick={() => setSwitchOpen(true)}
@@ -52,7 +40,7 @@ export function Header() {
                   {currentCaregiver.initials}
                 </div>
                 {state.shiftActive && (
-                  <span className="status-pulse absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
+                  <Heart className="heart-active absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-3.5 w-3.5 fill-pink-500 text-pink-500" />
                 )}
               </div>
               <span className="text-sm font-medium text-foreground">
@@ -69,7 +57,7 @@ export function Header() {
                   {currentCaregiver.initials}
                 </div>
                 {state.shiftActive && (
-                  <span className="status-pulse absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
+                  <Heart className="heart-active absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-3.5 w-3.5 fill-pink-500 text-pink-500" />
                 )}
               </div>
               <span className="text-sm font-medium text-foreground">
