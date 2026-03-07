@@ -65,7 +65,7 @@ export const NAV_ITEMS = [
 export const DEFAULT_CAREGIVERS: Caregiver[] = [
   {
     id: "alyann",
-    name: "AliAnn K.",
+    name: "AliAnn",
     initials: "AK",
     color: "#0F766E",
     role: "Lead Caregiver / Coordinator",
@@ -188,7 +188,7 @@ export const DEFAULT_CONTACTS: EmergencyContact[] = [
   },
   {
     id: "c2",
-    name: "AliAnn K.",
+    name: "AliAnn",
     relation: "Lead Caregiver",
     phone: "(720) 555-0199",
   },
@@ -234,7 +234,7 @@ export function getDefaultBPReadings(): BPReading[] {
       systolic: 78,
       diastolic: 52,
       pulse: 62,
-      caregiver_name: "AliAnn K.",
+      caregiver_name: "AliAnn",
       notes:
         "BP DROPPED. Connie went limp on gate belt. Sat her down, feet up, water. Monitored 20 mins. Recovered without 911.",
       status: getBPStatus(78, 52),
@@ -245,7 +245,7 @@ export function getDefaultBPReadings(): BPReading[] {
       systolic: 118,
       diastolic: 76,
       pulse: 72,
-      caregiver_name: "AliAnn K.",
+      caregiver_name: "AliAnn",
       notes: "Good reading. Connie in good spirits.",
       status: getBPStatus(118, 76),
       recorded_at: formatRelativeDate(-3),
@@ -275,7 +275,7 @@ export function getDefaultBPReadings(): BPReading[] {
       systolic: 195,
       diastolic: 112,
       pulse: 90,
-      caregiver_name: "AliAnn K.",
+      caregiver_name: "AliAnn",
       notes:
         "CALLED 911. BP critically high. Ambulance dispatched. Hospital visit. Dehydration confirmed.",
       status: getBPStatus(195, 112),
@@ -289,7 +289,7 @@ export function getDefaultIncidents(): Incident[] {
     {
       id: "i1",
       incident_type: "911 Call / ER Visit",
-      caregiver_name: "AliAnn K.",
+      caregiver_name: "AliAnn",
       notes:
         "Called 911 for critically high BP (195/112). Ambulance dispatched. Taken to hospital. Diagnosed with dehydration. Returned home same evening. Est. cost $1,000+",
       recorded_at: formatRelativeDate(-9),
@@ -297,7 +297,7 @@ export function getDefaultIncidents(): Incident[] {
     {
       id: "i2",
       incident_type: "BP Drop Episode",
-      caregiver_name: "AliAnn K.",
+      caregiver_name: "AliAnn",
       notes:
         "Connie nearly fainted. BP dropped to 78/52. Was holding gate belt when she went limp (~120lbs on caregiver). Sat on couch, feet elevated, water given. Stabilized in 20 mins. No 911 needed.",
       recorded_at: formatRelativeDate(-2),
@@ -324,7 +324,7 @@ export function getDefaultShiftNotes(): ShiftNote[] {
     },
     {
       id: "sn2",
-      caregiver_name: "AliAnn K.",
+      caregiver_name: "AliAnn",
       notes:
         "Tough afternoon with BP drop episode (see incident log). Otherwise she was happy in the morning. Ate full breakfast. Did light chair exercises. Hydration push: 6 glasses water throughout day.",
       recorded_at: formatRelativeDate(-2),
@@ -336,7 +336,7 @@ export const DEFAULT_SHIFTS: Shift[] = [
   {
     id: "s1",
     caregiver_id: "alyann",
-    caregiver_name: "AliAnn K.",
+    caregiver_name: "AliAnn",
     day_of_week: "Mon",
     start_time: "8:00 AM",
     end_time: "4:00 PM",
@@ -352,7 +352,7 @@ export const DEFAULT_SHIFTS: Shift[] = [
   {
     id: "s3",
     caregiver_id: "alyann",
-    caregiver_name: "AliAnn K.",
+    caregiver_name: "AliAnn",
     day_of_week: "Tue",
     start_time: "8:00 AM",
     end_time: "4:00 PM",
@@ -376,7 +376,7 @@ export const DEFAULT_SHIFTS: Shift[] = [
   {
     id: "s6",
     caregiver_id: "alyann",
-    caregiver_name: "AliAnn K.",
+    caregiver_name: "AliAnn",
     day_of_week: "Wed",
     start_time: "4:00 PM",
     end_time: "10:00 PM",
@@ -400,7 +400,7 @@ export const DEFAULT_SHIFTS: Shift[] = [
   {
     id: "s9",
     caregiver_id: "alyann",
-    caregiver_name: "AliAnn K.",
+    caregiver_name: "AliAnn",
     day_of_week: "Fri",
     start_time: "8:00 AM",
     end_time: "4:00 PM",
@@ -424,7 +424,7 @@ export const DEFAULT_SHIFTS: Shift[] = [
   {
     id: "s12",
     caregiver_id: "alyann",
-    caregiver_name: "AliAnn K.",
+    caregiver_name: "AliAnn",
     day_of_week: "Sun",
     start_time: "9:00 AM",
     end_time: "3:00 PM",
