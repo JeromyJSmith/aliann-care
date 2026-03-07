@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useCallback, useEffect, useRef } from "react";
-import type { AppState, Caregiver, BPReading, Incident, ShiftNote, Medication, Doctor, Appointment, EmergencyContact, Message, Document as DocType, DailyChecklist, ChecklistCompletion, ClockEntry, MedicationLog } from "@/types/database";
+import type { AppState, Caregiver, Patient, PatientCondition, BPReading, Incident, ShiftNote, Medication, Doctor, Appointment, EmergencyContact, Shift, Message, Document as DocType, DailyChecklist, ChecklistCompletion, ClockEntry, MedicationLog } from "@/types/database";
 import {
   DEFAULT_CAREGIVERS,
   DEFAULT_PATIENT,
@@ -88,6 +88,22 @@ interface AppContextType {
 
   // Medication logs
   logMedication: (log: Omit<MedicationLog, "id">) => void;
+
+  // Patient
+  updatePatient: (updates: Partial<Patient>) => void;
+
+  // Emergency Contacts
+  addContact: (contact: Omit<EmergencyContact, "id">) => void;
+  deleteContact: (id: string) => void;
+
+  // Patient Conditions
+  addCondition: (condition: Omit<PatientCondition, "id">) => void;
+  deleteCondition: (id: string) => void;
+
+  // Shifts
+  addShift: (shift: Omit<Shift, "id">) => void;
+  updateShift: (id: string, updates: Partial<Shift>) => void;
+  deleteShift: (id: string) => void;
 
   // Caregivers
   addCaregiver: (caregiver: Omit<Caregiver, "id" | "created_at">) => void;
@@ -279,6 +295,45 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     update(s => ({ ...s, medicationLogs: [...s.medicationLogs, { ...log, id: uid() } as MedicationLog] }));
   }, [update]);
 
+  // Patient
+  const updatePatient = useCallback((updates: Partial<Patient>) => {
+    update(s => ({ ...s, patient: { ...s.patient, ...updates } }));
+  }, [update]);
+
+  // Emergency Contacts
+  const addContact = useCallback((contact: Omit<EmergencyContact, "id">) => {
+    update(s => ({ ...s, contacts: [...s.contacts, { ...contact, id: uid() } as EmergencyContact] }));
+  }, [update]);
+
+  const deleteContact = useCallback((id: string) => {
+    update(s => ({ ...s, contacts: s.contacts.filter(c => c.id !== id) }));
+  }, [update]);
+
+  // Patient Conditions
+  const addCondition = useCallback((condition: Omit<PatientCondition, "id">) => {
+    update(s => ({ ...s, conditions: [...s.conditions, { ...condition, id: uid() } as PatientCondition] }));
+  }, [update]);
+
+  const deleteCondition = useCallback((id: string) => {
+    update(s => ({ ...s, conditions: s.conditions.filter(c => c.id !== id) }));
+  }, [update]);
+
+  // Shifts
+  const addShift = useCallback((shift: Omit<Shift, "id">) => {
+    update(s => ({ ...s, shifts: [...s.shifts, { ...shift, id: uid() } as Shift] }));
+  }, [update]);
+
+  const updateShift = useCallback((id: string, updates: Partial<Shift>) => {
+    update(s => ({
+      ...s,
+      shifts: s.shifts.map(sh => sh.id === id ? { ...sh, ...updates } : sh),
+    }));
+  }, [update]);
+
+  const deleteShift = useCallback((id: string) => {
+    update(s => ({ ...s, shifts: s.shifts.filter(sh => sh.id !== id) }));
+  }, [update]);
+
   // Caregivers
   const addCaregiver = useCallback((caregiver: Omit<Caregiver, "id" | "created_at">) => {
     update(s => ({ ...s, caregivers: [...s.caregivers, { ...caregiver, id: uid() } as Caregiver] }));
@@ -331,6 +386,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         completeChecklistItem,
         getChecklistCompletion,
         logMedication,
+        updatePatient,
+        addContact,
+        deleteContact,
+        addCondition,
+        deleteCondition,
+        addShift,
+        updateShift,
+        deleteShift,
         addCaregiver,
         updateCaregiver,
         removeCaregiver,
